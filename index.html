@@ -528,35 +528,76 @@ if('serviceWorker' in navigator){
  }
  async function loadProjects(){
    const target=$("communityProjects");
+   target.replaceChildren();
+
+   // Catálogo público: todos os projetos publicados pela comunidade.
    try{
-     const data=await call("/api/projects");
-     publicProjects=Array.isArray(data.projects)?data.projects:[];
+     const publicData=await call("/api/projects");
+     publicProjects=Array.isArray(publicData.projects)?publicData.projects:[];
      renderPublicResourceProjects(publicProjects);
-     target.replaceChildren();
-     if(!data.projects.length){target.innerHTML='<div class="empty">Ainda não há projetos publicados. Seja o primeiro!</div>';return}
-     for(const p of data.projects){
-       const card=document.createElement("article");card.className="community-project";
-       const title=document.createElement("h4");title.textContent=p.name;
-       const desc=document.createElement("p");desc.textContent=p.description||"Projeto publicado pela comunidade.";
-       const author=document.createElement("small");author.textContent="por "+p.username+" · "+p.file_count+" arquivos";
-       const link=document.createElement("a");link.href=p.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Abrir projeto ↗";
-       card.append(title,desc,author,link);
-       if(currentUser&&currentUser.username===p.username){
-         const del=document.createElement("button");del.type="button";del.textContent="Excluir meu projeto";
-         del.addEventListener("click",async()=>{
-           if(!confirm("Excluir permanentemente "+p.name+"?"))return;
-           del.disabled=true;
-           try{await call("/api/projects/"+encodeURIComponent(p.slug),{method:"DELETE"});await loadProjects();say("Projeto excluído.")}
-           catch(err){say(err.message,true);del.disabled=false}
-         });
-         card.append(del);
-       }
+   }catch(err){
+     publicProjects=[];
+     resourceProjects.innerHTML='<div class="error">Não foi possível carregar os projetos públicos.</div>';
+     resourceProjectCount.textContent="Indisponível";
+   }
+
+   // Área da conta: consulta autenticada que retorna somente projetos do usuário.
+   if(!currentUser){
+     const empty=document.createElement("div");
+     empty.className="empty";
+     empty.textContent="Entre na sua conta para ver seus projetos publicados.";
+     target.append(empty);
+     return;
+   }
+
+   try{
+     const mine=await call("/api/my/projects");
+     const projects=Array.isArray(mine.projects)?mine.projects:[];
+     if(!projects.length){
+       const empty=document.createElement("div");
+       empty.className="empty";
+       empty.textContent="Você ainda não publicou nenhum projeto.";
+       target.append(empty);
+       return;
+     }
+
+     for(const p of projects){
+       const card=document.createElement("article");
+       card.className="community-project";
+       const title=document.createElement("h4");
+       title.textContent=p.name;
+       const desc=document.createElement("p");
+       desc.textContent=p.description||"Seu projeto publicado na comunidade.";
+       const details=document.createElement("small");
+       details.textContent=(p.file_count||0)+" arquivos";
+       const link=document.createElement("a");
+       link.href=p.url;
+       link.target="_blank";
+       link.rel="noopener noreferrer";
+       link.textContent="Abrir meu projeto ↗";
+       const del=document.createElement("button");
+       del.type="button";
+       del.textContent="Excluir meu projeto";
+       del.addEventListener("click",async()=>{
+         if(!confirm("Excluir permanentemente "+p.name+"?"))return;
+         del.disabled=true;
+         try{
+           await call("/api/projects/"+encodeURIComponent(p.slug),{method:"DELETE"});
+           await loadProjects();
+           say("Projeto excluído.");
+         }catch(err){
+           say(err.message,true);
+           del.disabled=false;
+         }
+       });
+       card.append(title,desc,details,link,del);
        target.append(card);
      }
    }catch(err){
-     target.innerHTML='<div class="error">Não foi possível carregar o catálogo. '+String(err.message).replace(/[<>&"]/g,"")+'</div>';
-     resourceProjects.innerHTML='<div class="error">Não foi possível carregar os projetos públicos.</div>';
-     resourceProjectCount.textContent="Indisponível";
+     const error=document.createElement("div");
+     error.className="error";
+     error.textContent="Não foi possível carregar seus projetos: "+err.message;
+     target.append(error);
    }
  }
  $("communityUploadForm").addEventListener("submit",async e=>{
