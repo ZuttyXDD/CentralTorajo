@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111" id="metaThemeColor">
-<link rel="icon" href="./assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="256x256" href="./assets/favicon.png">
-<link rel="apple-touch-icon" href="./assets/favicon.png">
+<link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
 <title>Mundo Torajo • Central de fãs</title>
 <style>
  :root{color-scheme:dark;--ink:#f5f5f5;--muted:#b8b8b8;--line:#383838;--surface:rgba(24,24,24,.94);--card:#202020;--card-hover:#292929;--soft:#303030;--button:#f2f2f2;--button-text:#171717;--overlay:rgba(0,0,0,.66);--shadow:rgba(0,0,0,.28)}
@@ -139,15 +138,70 @@ html[data-theme="light"] .music-section{background:var(--surface);border-color:v
 @media(max-width:760px){.community-section{padding:17px}.community-grid{grid-template-columns:1fr}}
 
 
-/* Sistema de atualizações dos projetos */
-.community-update-box{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.community-update-box h4{margin:0 0 10px;font-size:15px}
-.community-update-form{display:grid;gap:10px;margin-top:12px}
-.community-update-form label{font-size:12px;font-weight:700;color:var(--muted);display:grid;gap:6px}
-.community-update-form select,.community-update-form input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px}
-.community-update-help{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0 0}
-.community-update-result{margin-top:10px;padding:10px;border-radius:10px;background:var(--soft);font-size:12px;line-height:1.6;color:var(--ink)}
-.community-update-result[hidden]{display:none}
+
+/* Expansão dos embeds: funciona em computadores e celulares */
+.embed-expand{display:block;position:absolute;z-index:2;top:10px;right:10px;border:1px solid #777;border-radius:999px;padding:8px 12px;background:#202020;color:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 8px #0005;cursor:pointer}
+.embed-close{display:none;position:absolute;z-index:10002;top:10px;right:10px;border:1px solid #777;border-radius:999px;padding:9px 13px;background:#202020;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.mobile-expandable.is-expanded{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100vh!important;max-height:100dvh!important;margin:0!important;padding:48px 0 0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#111!important;box-shadow:none!important}
+.mobile-expandable.is-expanded iframe,.mobile-expandable:fullscreen iframe{display:block;width:100%!important;height:calc(100vh - 48px)!important;height:calc(100dvh - 48px)!important;min-height:0!important;border:0!important;border-radius:0!important}
+.mobile-expandable.is-expanded .embed-expand,.mobile-expandable:fullscreen .embed-expand{display:none}
+.mobile-expandable.is-expanded .embed-close,.mobile-expandable:fullscreen .embed-close{display:block}
+.mobile-expandable:fullscreen{width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:48px 0 0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#111!important}
+.mobile-expandable:fullscreen::backdrop{background:#111}
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:hidden}
+  body{background-attachment:scroll}
+  header{padding:58px 14px 8px;min-height:0}
+  .brand-logo{width:min(270px,72vw);max-height:130px}
+  .theme-toggle{top:10px;right:10px;padding:8px 11px;font-size:12px;min-height:36px}
+  main{width:100%;padding:10px 12px 38px}
+  .hero{padding:19px 15px;border-radius:17px;margin-bottom:14px}
+  .hero h1{font-size:clamp(26px,8vw,36px);overflow-wrap:anywhere}
+  .hero p{font-size:13px;line-height:1.55}
+  .eyebrow{font-size:10px;letter-spacing:.09em}
+  .section-wrap,.music-section,.wiki-section,.community-section{padding:14px;border-radius:17px;margin-bottom:14px;min-width:0}
+  .section-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .section-head h2,.music-heading h2,.wiki-heading h2,.community-section h2{font-size:19px;line-height:1.2}
+  #games,.community-list{grid-template-columns:minmax(0,1fr);gap:10px}
+  .game{padding:16px;min-height:0}
+  .game-icon{width:38px;height:38px;margin-bottom:11px}
+  .game p{margin-bottom:13px}
+  .resource-search{display:block;margin-bottom:14px}
+  .resource-search-count{display:block;margin-top:6px}
+  .community-catalog-heading{align-items:flex-start;flex-direction:column;gap:5px;margin-top:20px}
+  .community-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .community-panel{padding:13px;min-width:0}
+  .community-actions{gap:7px}
+  .community-btn{max-width:100%;font-size:13px;padding:10px 12px}
+  .community-userbar{align-items:flex-start;flex-wrap:wrap}
+  .music-heading,.wiki-heading{align-items:flex-start;flex-direction:column;gap:11px}
+  .spotify-source,.wiki-source{white-space:normal;max-width:100%;font-size:12px;padding:9px 12px}
+  .spotify-embed-wrap{height:390px;min-height:390px;position:relative}
+  .spotify-embed{height:390px;min-height:390px}
+  .wiki-frame-wrap{height:58vh;min-height:360px;position:relative}
+  .wiki-frame{width:100%;height:100%}
+  .music-note,.wiki-note{font-size:11px;line-height:1.5}
+  .tool-view{grid-template-rows:auto minmax(0,1fr);height:100dvh}
+  .tool-toolbar{min-height:50px;flex-wrap:wrap;padding:7px 8px;gap:6px}
+  .tool-toolbar strong{min-width:80px;font-size:12px}
+  .tool-toolbar button,.tool-toolbar a{font-size:11px;padding:7px 9px}
+  .tool-frame{min-height:0}
+  .notice-backdrop{padding:12px}
+  .notice{padding:20px 16px;max-height:90dvh;overflow:auto}
+  .notice h2{font-size:21px}
+  .notice p{font-size:13px}
+  footer{padding:0 12px 18px;font-size:11px;line-height:1.5}
+}
+@media(max-width:380px){
+  header{padding-top:60px}
+  .brand-logo{width:68vw}
+  main{padding-left:9px;padding-right:9px}
+  .section-wrap,.music-section,.wiki-section,.community-section{padding:12px}
+  .community-actions{display:grid;grid-template-columns:1fr}
+  .community-actions button{width:100%}
+  .spotify-embed-wrap{height:360px;min-height:360px}
+  .spotify-embed{height:360px;min-height:360px}
+}
 
 </style>
 </head>
@@ -171,7 +225,9 @@ html[data-theme="light"] .music-section{background:var(--surface);border-color:v
       </div>
       <a class="spotify-source" href="https://open.spotify.com/intl-pt/artist/1cWyhd5vnaH3hVAksS9TTe" target="_blank" rel="noopener noreferrer">Abrir artista no Spotify ↗</a>
     </div>
-    <div class="spotify-embed-wrap">
+    <div class="spotify-embed-wrap mobile-expandable" id="spotifyEmbedWrap">
+      <button class="embed-expand" type="button" data-expand="spotifyEmbedWrap" aria-label="Abrir Spotify em tela cheia">⛶ Expandir player</button>
+      <button class="embed-close" type="button" data-close="spotifyEmbedWrap" aria-label="Fechar player">✕ Fechar</button>
       <iframe
         class="spotify-embed"
         title="Músicas populares do artista no Spotify"
@@ -194,7 +250,9 @@ html[data-theme="light"] .music-section{background:var(--surface);border-color:v
       </div>
       <a class="wiki-source" href="https://mundo-do-torajo.fandom.com" target="_blank" rel="noopener noreferrer">Abrir wiki em nova aba ↗</a>
     </div>
-    <div class="wiki-frame-wrap">
+    <div class="wiki-frame-wrap mobile-expandable" id="wikiFrameWrap">
+      <button class="embed-expand" type="button" data-expand="wikiFrameWrap" aria-label="Abrir wiki em tela cheia">⛶ Expandir wiki</button>
+      <button class="embed-close" type="button" data-close="wikiFrameWrap" aria-label="Fechar wiki">✕ Fechar</button>
       <iframe class="wiki-frame" title="Wiki do Mundo Torajo — página do Torajo" src="https://mundo-do-torajo.fandom.com/pt-br/wiki/Torajo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
     </div>
     <p class="wiki-note">A wiki é mantida por fãs e não é uma fonte oficial. Se a Fandom impedir a exibição incorporada no seu navegador, use o botão acima para abrir a página diretamente.</p>
@@ -237,26 +295,6 @@ html[data-theme="light"] .music-section{background:var(--surface);border-color:v
             <button class="community-btn" id="communityUploadButton" type="submit">Enviar e publicar</button>
           </form>
           <p class="community-status">Limites: ZIP de até 20 MB, até 300 arquivos e 35 MB extraídos. Até 10 projetos por conta.</p>
-          <div class="community-update-box">
-            <h4>Atualizações dos seus projetos</h4>
-            <button class="community-btn secondary" id="communityCreateUpdate" type="button">＋ Criar atualização</button>
-            <form class="community-update-form" id="communityUpdateForm" hidden>
-              <label>Selecione o projeto
-                <select id="communityUpdateProject" required>
-                  <option value="">Carregando seus projetos...</option>
-                </select>
-              </label>
-              <label>ZIP da nova versão completa
-                <input id="communityUpdateZip" type="file" accept=".zip,application/zip" required>
-              </label>
-              <p class="community-update-help">Envie o ZIP completo da nova versão, com o mesmo conteúdo-base do projeto publicado. O sistema compara os caminhos: adiciona arquivos novos, substitui os modificados e remove os que não estiverem mais no ZIP.</p>
-              <div class="community-actions">
-                <button class="community-btn" id="communityUpdateSubmit" type="submit">Enviar atualização</button>
-                <button class="community-btn secondary" id="communityCancelUpdate" type="button">Cancelar</button>
-              </div>
-              <div class="community-update-result" id="communityUpdateResult" role="status" aria-live="polite" hidden></div>
-            </form>
-          </div>
         </div>
         <p class="community-status" id="communityStatus" role="status" aria-live="polite"></p>
       </div>
@@ -287,6 +325,42 @@ html[data-theme="light"] .music-section{background:var(--surface);border-color:v
 </div>
 <script src="./community-config.js"></script>
 <script>
+
+// Expansão real em tela cheia para Wiki e Spotify, sem recriar os iframes.
+function markEmbedExpanded(target, expanded) {
+  if (!target) return;
+  target.classList.toggle('is-expanded', expanded);
+  if (expanded) document.body.style.overflow = 'hidden';
+  else if (!document.querySelector('.mobile-expandable.is-expanded')) document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-expand]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.expand);
+    if (!target) return;
+    markEmbedExpanded(target, true);
+    if (target.requestFullscreen) {
+      try { await target.requestFullscreen(); } catch (error) { /* fallback CSS permanece ativo */ }
+    }
+  });
+});
+document.querySelectorAll('[data-close]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.close);
+    if (!target) return;
+    if (document.fullscreenElement === target && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch (error) {}
+    }
+    markEmbedExpanded(target, false);
+  });
+});
+document.addEventListener('fullscreenchange', () => {
+  document.querySelectorAll('.mobile-expandable').forEach(target => {
+    const expanded = document.fullscreenElement === target;
+    if (expanded) markEmbedExpanded(target, true);
+    else if (target.classList.contains('is-expanded')) markEmbedExpanded(target, false);
+  });
+});
+
 const container=document.getElementById('games');
 const count=document.getElementById('count');
 const icons={ferramenta:'✧',jogo:'🎮',gerador:'✦'};
@@ -411,70 +485,6 @@ if('serviceWorker' in navigator){
    applyResourceSearch();
  }
  function setToken(value){token=value;try{if(value)localStorage.setItem(tokenKey,value);else localStorage.removeItem(tokenKey)}catch{}}
- async function loadMyProjectsForUpdates(){
-   const select=$("communityUpdateProject");
-   if(!select)return;
-   select.replaceChildren();
-   const loading=document.createElement("option");loading.value="";loading.textContent="Carregando seus projetos...";select.append(loading);
-   try{
-     const data=await call("/api/my/projects");
-     const projects=Array.isArray(data.projects)?data.projects:[];
-     select.replaceChildren();
-     if(!projects.length){
-       const option=document.createElement("option");option.value="";option.textContent="Você ainda não publicou projetos";select.append(option);return;
-     }
-     const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Escolha um projeto...";select.append(placeholder);
-     for(const project of projects){
-       const option=document.createElement("option");option.value=project.slug;
-       option.textContent=project.name+" (/"+project.slug+"/)";
-       select.append(option);
-     }
-   }catch(err){
-     select.replaceChildren();
-     const option=document.createElement("option");option.value="";option.textContent="Não foi possível carregar seus projetos";select.append(option);
-     say(err.message,true);
-   }
- }
- $("communityCreateUpdate").addEventListener("click",async()=>{
-   const form=$("communityUpdateForm");
-   form.hidden=!form.hidden;
-   $("communityUpdateResult").hidden=true;
-   if(!form.hidden)await loadMyProjectsForUpdates();
- });
- $("communityCancelUpdate").addEventListener("click",()=>{
-   $("communityUpdateForm").reset();$("communityUpdateForm").hidden=true;$("communityUpdateResult").hidden=true;
- });
- $("communityUpdateForm").addEventListener("submit",async e=>{
-   e.preventDefault();
-   const slug=$("communityUpdateProject").value;
-   const file=$("communityUpdateZip").files[0];
-   const resultBox=$("communityUpdateResult");
-   if(!slug){say("Selecione um dos seus projetos.",true);return}
-   if(!file){say("Escolha o ZIP da nova versão.",true);return}
-   if(!file.name.toLowerCase().endsWith(".zip")){say("Envie um arquivo .zip.",true);return}
-   if(file.size>20*1024*1024){say("O ZIP ultrapassa 20 MB.",true);return}
-   const button=$("communityUpdateSubmit");button.disabled=true;button.textContent="Atualizando...";
-   resultBox.hidden=false;resultBox.textContent="Enviando e comparando os arquivos...";
-   say("Aplicando atualização ao projeto...");
-   try{
-     const data=await call("/api/projects/"+encodeURIComponent(slug)+"/update",{
-       method:"POST",
-       headers:{"Content-Type":"application/zip"},
-       body:file
-     });
-     const changes=data.changes||{};
-     resultBox.textContent=`Atualização publicada! ${changes.added||0} arquivo(s) adicionado(s), ${changes.modified||0} modificado(s) e ${changes.deleted||0} removido(s). Total: ${changes.total||0} arquivo(s).`;
-     $("communityUpdateForm").reset();
-     await loadProjects();
-     await loadMyProjectsForUpdates();
-     say("Atualização publicada com sucesso! O endereço do projeto continua o mesmo: "+(data.project?.url||""));
-   }catch(err){
-     resultBox.textContent="Não foi possível atualizar: "+err.message;
-     say(err.message,true);
-   }finally{
-     button.disabled=false;button.textContent="Enviar atualização";
-   }
- });
  async function call(path,options={}){
    if(!api)throw new Error("Configure o endereço do Worker em community-config.js.");
    const headers=new Headers(options.headers||{});
@@ -503,19 +513,18 @@ if('serviceWorker' in navigator){
    const button=$("communityAuthSubmit");button.disabled=true;
    try{
      const data=await call("/api/"+authMode,{method:"POST",body:JSON.stringify({username:$("communityUsername").value,password:$("communityPassword").value})});
-     setToken(data.token);currentUser=data.user;showAuth();$("communityPassword").value="";say("Login realizado! Você já pode publicar.");await loadProjects();await loadMyProjectsForUpdates();
+     setToken(data.token);currentUser=data.user;showAuth();$("communityPassword").value="";say("Login realizado! Você já pode publicar.");await loadProjects();
    }catch(err){say(err.message,true)}finally{button.disabled=false}
  });
  $("communityLogout").addEventListener("click",async()=>{
    try{await call("/api/logout",{method:"POST"})}catch{}
-   setToken("");currentUser=null;showAuth();$("communityUpdateForm").reset();$("communityUpdateForm").hidden=true;say("Você saiu da sua conta.");await loadProjects();
+   setToken("");currentUser=null;showAuth();say("Você saiu da sua conta.");await loadProjects();
  });
  async function refreshUser(){
    if(!token){showAuth();return}
    try{const data=await call("/api/me");currentUser=data.user}
    catch{setToken("");currentUser=null}
    showAuth();
-   if(currentUser)loadMyProjectsForUpdates();
  }
  async function loadProjects(){
    const target=$("communityProjects");
